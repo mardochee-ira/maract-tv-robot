@@ -1,0 +1,29 @@
+id: ep001
+series: Life Lessons
+title: The Borrowed Money
+lesson: You can help a friend without losing your money.
+caption: "HE LENT HIS LAST MONEY"
+length_seconds: 30
+scenes:
+  - place: "small living room, evening, warm lamp light"
+    characters: [kevin]
+    subtitle: BROKE
+    lines:
+      - {who: kevin, mood: sad, text: "Three months ago I lent Eric fifty thousand. Now he doesn't answer my calls."}
+  - place: "same living room, sister sitting on the sofa"
+    characters: [grace, kevin]
+    subtitle: LESSON
+    lines:
+      - {who: grace, mood: serious, text: "Kevin, only lend money you can live without."}
+      - {who: kevin, mood: surprised, text: "So I should just say no?"}
+  - place: "same living room, close shot"
+    characters: [grace]
+    subtitle: SMART
+    lines:
+      - {who: grace, mood: happy, text: "Say: I can't lend, but I can help you find work. Help with time, not cash."}
+  - place: "outside a small shop, next day, sunny"
+    characters: [kevin]
+    subtitle: NOW
+    lines:
+      - {who: kevin, mood: happy, text: "Now I keep my savings safe, and I'm still a good friend."}
+end_card: true
