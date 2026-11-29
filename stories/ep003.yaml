@@ -1,0 +1,29 @@
+id: ep003
+series: Life Lessons
+title: Five Minutes Late
+lesson: Plan tomorrow tonight.
+caption: "FIVE MINUTES COST HIM A CLIENT"
+length_seconds: 30
+scenes:
+  - place: "small cafe, a client walking away, Kevin running in"
+    characters: [kevin]
+    subtitle: LATE
+    lines:
+      - {who: kevin, mood: sad, text: "Five minutes late... and my first client already left."}
+  - place: "kitchen at home, evening"
+    characters: [grace, kevin]
+    subtitle: WHY
+    lines:
+      - {who: grace, mood: serious, text: "Were you late, or were you unprepared?"}
+      - {who: kevin, mood: sad, text: "I was looking for my shoes and my charger."}
+  - place: "kitchen, close shot of the sister"
+    characters: [grace]
+    subtitle: PLAN
+    lines:
+      - {who: grace, mood: happy, text: "Prepare tomorrow tonight. Clothes, bag, charger. Leave fifteen minutes early."}
+  - place: "same cafe, next week, Kevin already seated, client arriving"
+    characters: [kevin]
+    subtitle: EARLY
+    lines:
+      - {who: kevin, mood: happy, text: "Now I'm the one who waits. And the client noticed."}
+end_card: true
