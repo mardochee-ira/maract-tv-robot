@@ -1,0 +1,29 @@
+id: ep002
+series: Life Lessons
+title: The Fake Boss
+lesson: A real job never asks you to pay first.
+caption: "HE ALMOST PAID FOR A JOB"
+length_seconds: 30
+scenes:
+  - place: "street bench, morning, Kevin looking at his phone"
+    characters: [kevin]
+    subtitle: JOB
+    lines:
+      - {who: kevin, mood: happy, text: "A man offered me a hotel job! I just need to pay twenty thousand for the badge."}
+  - place: "same bench, older neighbour sits down next to him"
+    characters: [daniel, kevin]
+    subtitle: WAIT
+    lines:
+      - {who: daniel, mood: serious, text: "Son, in forty years of business, no real boss asked a worker to pay first."}
+      - {who: kevin, mood: surprised, text: "You think it's a trick?"}
+  - place: "same bench, close shot of the neighbour"
+    characters: [daniel]
+    subtitle: CHECK
+    lines:
+      - {who: daniel, mood: calm, text: "Call the hotel yourself. Ask if the job is real."}
+  - place: "same bench, a little later"
+    characters: [kevin]
+    subtitle: SAFE
+    lines:
+      - {who: kevin, mood: happy, text: "They never heard of him. My money is still in my pocket!"}
+end_card: true
