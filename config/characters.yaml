@@ -1,0 +1,18 @@
+# Fixed fictional characters (invented faces - never real people)
+# The robot makes ONE portrait per character and reuses it in every episode,
+# so the faces stay the same.
+kevin:
+  name: KEVIN
+  role: young hustler, 24, full of ideas, sometimes too trusting
+  look: "young African man, 24, short black hair, slim, light stubble, green hoodie, friendly face, photorealistic portrait, soft daylight"
+  voice: am_michael            # Kokoro voice
+grace:
+  name: GRACE
+  role: Kevin's big sister, 29, smart, funny, a bit strict
+  look: "African woman, 29, braided hair tied up, small gold earrings, mustard yellow blouse, confident smile, photorealistic portrait, soft daylight"
+  voice: af_heart
+daniel:
+  name: MR. DANIEL
+  role: wise older neighbour, 60, retired businessman, calm
+  look: "older African man, 60, short grey hair and grey beard, round glasses, navy shirt, kind eyes, photorealistic portrait, soft daylight"
+  voice: bm_george
