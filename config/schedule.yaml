@@ -1,0 +1,17 @@
+# MarAcT_TV robot - schedule (change these lines to change the timing)
+timezone: Africa/Kigali          # Kigali time (UTC+2)
+videos_per_day: 3
+post_times: ["07:40", "13:10", "19:50"]
+review_window_hours: 24          # first 2 weeks: you get each video 1 day before it posts
+platforms:
+  youtube: true
+  facebook: true
+  instagram: true
+  tiktok: manual                 # robot saves the file; you schedule it on tiktok.com
+  whatsapp_status: manual
+notify:
+  email: iragabantwalimardochee@gmail.com
+  telegram: false                # turn on after Telegram Desktop is set up
+channel_name: MarAcT_TV
+end_card: "FOLLOW MarAcT_TV FOR MORE"
+ai_label: true                   # always mark videos as AI-generated
