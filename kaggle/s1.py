@@ -23,16 +23,20 @@ NEG = "cartoon, anime, painting, 3d render, deformed face, blurry, extra fingers
 try:
     import torch
     from diffusers import StableDiffusionXLPipeline
+    GPU = torch.cuda.is_available()
+    DEV, DT = ("cuda", torch.float16) if GPU else ("cpu", torch.float32)
+    SEEDS, STEPS = ((11, 22), 28) if GPU else ((11,), 20)   # CPU is slow: 1 portrait each
+    log("device:", DEV)
     try:
-        pipe = StableDiffusionXLPipeline.from_pretrained("SG161222/RealVisXL_V5.0", torch_dtype=torch.float16, variant="fp16", use_safetensors=True)
+        pipe = StableDiffusionXLPipeline.from_pretrained("SG161222/RealVisXL_V5.0", torch_dtype=DT, variant="fp16" if GPU else None, use_safetensors=True)
     except Exception as e:
         log("fp16 variant missing, loading default:", e)
-        pipe = StableDiffusionXLPipeline.from_pretrained("SG161222/RealVisXL_V5.0", torch_dtype=torch.float16, use_safetensors=True)
-    pipe = pipe.to("cuda")
+        pipe = StableDiffusionXLPipeline.from_pretrained("SG161222/RealVisXL_V5.0", torch_dtype=DT, use_safetensors=True)
+    pipe = pipe.to(DEV)
     for name, prompt in PORTRAITS.items():
-        for seed in (11, 22):
-            g = torch.Generator("cuda").manual_seed(seed)
-            img = pipe(prompt, negative_prompt=NEG, width=832, height=1216, num_inference_steps=28, guidance_scale=5.0, generator=g).images[0]
+        for seed in SEEDS:
+            g = torch.Generator(DEV).manual_seed(seed)
+            img = pipe(prompt, negative_prompt=NEG, width=832, height=1216, num_inference_steps=STEPS, guidance_scale=5.0, generator=g).images[0]
             img.save(f"{OUT}/{name}_{seed}.png"); log("saved", name, seed, round(time.time() - t0), "s")
     del pipe; torch.cuda.empty_cache()
 except Exception:
