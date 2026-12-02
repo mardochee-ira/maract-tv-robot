@@ -1,0 +1,17 @@
+name: Unpack code bundle
+on:
+  push:
+    paths: ["bundle.b64"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and save files
+        run: |
+          base64 -d bundle.b64 > /tmp/b.tgz && tar xzf /tmp/b.tgz && git rm -q bundle.b64
+          git config user.name "maract-robot"; git config user.email "robot@users.noreply.github.com"
+          git add -A && git commit -m "robot: unpack code bundle" && git push
