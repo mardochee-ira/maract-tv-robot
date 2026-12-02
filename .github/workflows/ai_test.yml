@@ -1,0 +1,60 @@
+name: AI video test (CPU, free)
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "What happens in the clip"
+        default: "Realistic cinematic vertical video. A young African man in his early twenties, short black hair, grey hoodie, walks into a bright modern living room, stops, looks worried and puts both hands on his head, then looks at the camera. Natural body movement, realistic skin, soft daylight from a window, shallow depth of field."
+      steps:
+        description: "Quality steps (more = better, slower)"
+        default: "20"
+      frames:
+        description: "Frames (33 = about 1.4 s at 24fps, 81 = about 3.4 s)"
+        default: "49"
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / ; nproc ; free -g
+      - name: Build stable-diffusion.cpp (CPU)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq cmake ffmpeg
+          git clone --depth 1 --recursive https://github.com/leejet/stable-diffusion.cpp sdcpp
+          cd sdcpp && cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON >/dev/null
+          cmake --build build --config Release -j $(nproc) 2>&1 | tail -3
+          ls build/bin
+      - name: Download models
+        run: |
+          mkdir -p m && cd m
+          pick() { curl -s "https://huggingface.co/api/models/$1/tree/main" | python3 -c "import json,sys;print([f['path'] for f in json.load(sys.stdin) if f['path'].endswith('$2')][0])"; }
+          D=$(pick QuantStack/Wan2.2-TI2V-5B-GGUF Q8_0.gguf); echo "diffusion: $D"
+          curl -sL -o dit.gguf "https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF/resolve/main/$D"
+          T=$(pick city96/umt5-xxl-encoder-gguf Q5_K_M.gguf); echo "text: $T"
+          curl -sL -o t5.gguf "https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/main/$T"
+          curl -sL -o vae.safetensors "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors"
+          ls -la ; df -h /
+      - name: Make the video (slow on CPU)
+        run: |
+          mkdir -p out
+          BIN=$(ls sdcpp/build/bin/sd-cli sdcpp/build/bin/sd 2>/dev/null | head -1)
+          START=$(date +%s)
+          $BIN -M vid_gen --diffusion-model m/dit.gguf --vae m/vae.safetensors --t5xxl m/t5.gguf \
+            -p "${{ github.event.inputs.prompt }}" \
+            -n "cartoon, anime, 3d render, blurry, distorted face, extra fingers, deformed hands, static, still image, text, watermark" \
+            --cfg-scale 5.0 --sampling-method euler --steps ${{ github.event.inputs.steps }} \
+            -W 480 -H 832 --video-frames ${{ github.event.inputs.frames }} --flow-shift 3.0 \
+            --vae-tiling -t $(nproc) -o out/clip.avi -v 2>&1 | grep -viE "^\[DEBUG" | tail -40 || true
+          echo "Minutes: $(( ($(date +%s)-START)/60 ))"
+          ls -la out
+          for f in out/*; do ffmpeg -y -loglevel error -i "$f" -c:v libx264 -pix_fmt yuv420p -crf 18 "${f%.*}.mp4" && break; done || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-clip
+          path: out/
+          retention-days: 7
