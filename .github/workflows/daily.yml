@@ -1,0 +1,48 @@
+name: MarAcT_TV daily videos
+on:
+  schedule:
+    - cron: "37 5 * * *"    # 07:37 Kigali
+    - cron: "7 11 * * *"    # 13:07 Kigali
+    - cron: "47 17 * * *"   # 19:47 Kigali
+  workflow_dispatch:
+    inputs:
+      no_post:
+        description: "Test only (make the video, do not post)"
+        default: "1"
+permissions:
+  contents: write
+concurrency: daily-robot
+jobs:
+  make-and-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools (all free)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+          pip install -q numpy scipy pillow pyyaml requests soundfile kokoro-onnx google-api-python-client google-auth
+          wget -q https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf -O anim/Anton-Regular.ttf
+      - name: Make and post a video
+        env:
+          NO_POST: ${{ github.event.inputs.no_post || '0' }}
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python robot/run_daily.py
+      - name: Keep the video for you to download (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: video, path: "out/*.mp4", retention-days: 7, if-no-files-found: ignore }
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name "maract-robot"; git config user.email "robot@users.noreply.github.com"
+          git add state/posted.json && git commit -m "robot: update posted list" && git push || echo "nothing to save"
