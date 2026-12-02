@@ -1,1 +1,14 @@
-{"posted": [], "history": []}
+{
+ "posted": [],
+ "history": [
+  {
+   "date": "2026-12-02",
+   "time": "13:54",
+   "story": "ep001",
+   "results": {
+    "note": "test run, not posted"
+   },
+   "ok": true
+  }
+ ]
+}
