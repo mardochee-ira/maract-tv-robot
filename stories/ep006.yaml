@@ -1,0 +1,36 @@
+id: ep006
+series: Life Lessons
+title: The Group Chat
+lesson: Don't share your secrets with everyone.
+caption: HE TOLD EVERYONE HIS PLAN
+scenes:
+- place: living room
+  characters:
+  - kevin
+  subtitle: OOPS
+  lines:
+  - who: kevin
+    mood: sad
+    text: I shared my business idea in the group chat. Now someone copied it.
+    act: hands_on_head
+- place: living room
+  characters:
+  - kevin
+  - grace
+  subtitle: QUIET
+  lines:
+  - who: grace
+    mood: serious
+    text: Work quietly. Let your results make the noise.
+    act: point
+  - who: kevin
+    mood: surprised
+    text: So I keep my plans private?
+- place: living room
+  characters:
+  - grace
+  subtitle: TRUST
+  lines:
+  - who: grace
+    mood: calm
+    text: Share plans only with people who help you build them.

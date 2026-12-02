@@ -1,0 +1,45 @@
+id: ep010
+series: Life Lessons
+title: The Shortcut
+lesson: Easy money is usually a trap.
+caption: DOUBLE YOUR MONEY IN A WEEK?
+scenes:
+- place: living room
+  characters:
+  - kevin
+  subtitle: EASY
+  lines:
+  - who: kevin
+    mood: happy
+    text: This app says it will double my money in one week!
+    act: open_arms
+- place: living room
+  characters:
+  - kevin
+  - grace
+  subtitle: TRAP
+  lines:
+  - who: grace
+    mood: angry
+    text: Kevin! If it sounds too good to be true, it is a trap.
+    act: point
+  - who: kevin
+    mood: surprised
+    text: But my friend said he made money.
+    act: hands_up
+- place: living room
+  characters:
+  - grace
+  subtitle: CHECK
+  lines:
+  - who: grace
+    mood: serious
+    text: Ask how they make the money. No clear answer means no.
+- place: living room
+  characters:
+  - kevin
+  subtitle: SAFE
+  lines:
+  - who: kevin
+    mood: calm
+    text: I deleted the app. My savings stay safe.

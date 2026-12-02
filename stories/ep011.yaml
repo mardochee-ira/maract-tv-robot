@@ -1,0 +1,37 @@
+id: ep011
+series: Life Lessons
+title: The Small Shop
+lesson: Treat every customer well.
+caption: HE WAS RUDE TO A CUSTOMER
+scenes:
+- place: living room
+  characters:
+  - kevin
+  subtitle: RUDE
+  lines:
+  - who: kevin
+    mood: angry
+    text: That customer only bought one bracelet. Why waste my time?
+- place: living room
+  characters:
+  - kevin
+  - daniel
+  subtitle: RESPECT
+  lines:
+  - who: daniel
+    mood: serious
+    text: That one customer told twenty friends about you.
+    act: point
+  - who: kevin
+    mood: surprised
+    text: Twenty? I didn't think about that.
+    act: hands_on_head
+- place: living room
+  characters:
+  - daniel
+  subtitle: KIND
+  lines:
+  - who: daniel
+    mood: calm
+    text: Treat small customers like big ones. They grow your business.
+    act: open_arms

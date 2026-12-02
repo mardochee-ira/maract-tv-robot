@@ -1,0 +1,38 @@
+id: ep007
+series: Life Lessons
+title: Payday Party
+lesson: Pay yourself first before you spend.
+caption: PAYDAY... THEN BROKE AGAIN
+scenes:
+- place: living room
+  characters:
+  - kevin
+  subtitle: PAYDAY
+  lines:
+  - who: kevin
+    mood: happy
+    text: Payday! Drinks for everybody tonight!
+    act: jump
+- place: living room
+  characters:
+  - kevin
+  subtitle: BROKE
+  lines:
+  - who: kevin
+    mood: sad
+    text: Three days later... I can't even pay for transport.
+    act: hands_on_head
+- place: living room
+  characters:
+  - kevin
+  - daniel
+  subtitle: FIRST
+  lines:
+  - who: daniel
+    mood: calm
+    text: Pay yourself first. Save ten percent the day you are paid.
+    act: point
+  - who: kevin
+    mood: happy
+    text: Ten percent first. Then I can enjoy the rest!
+    act: open_arms

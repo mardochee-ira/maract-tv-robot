@@ -1,0 +1,46 @@
+id: ep008
+series: Life Lessons
+title: The Interview
+lesson: Prepare, and confidence will follow.
+caption: HE FROZE IN THE INTERVIEW
+scenes:
+- place: living room
+  characters:
+  - kevin
+  subtitle: FROZE
+  lines:
+  - who: kevin
+    mood: sad
+    text: They asked me about myself and I forgot everything.
+    act: hands_on_head
+- place: living room
+  characters:
+  - kevin
+  - grace
+  subtitle: PRACTICE
+  lines:
+  - who: grace
+    mood: calm
+    text: Practice your answers out loud. Ten times, every day.
+    act: point
+  - who: kevin
+    mood: surprised
+    text: Even the easy questions?
+- place: living room
+  characters:
+  - grace
+  subtitle: READY
+  lines:
+  - who: grace
+    mood: happy
+    text: Easy questions win jobs when you answer them well.
+    act: open_arms
+- place: living room
+  characters:
+  - kevin
+  subtitle: HIRED
+  lines:
+  - who: kevin
+    mood: happy
+    text: Second interview... and I got the job!
+    act: jump

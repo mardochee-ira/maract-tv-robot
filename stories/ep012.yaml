@@ -1,0 +1,37 @@
+id: ep012
+series: Life Lessons
+title: Sleep Late
+lesson: Your morning decides your day.
+caption: HE WAKES UP AT 11 AM
+scenes:
+- place: living room
+  characters:
+  - kevin
+  subtitle: LATE
+  lines:
+  - who: kevin
+    mood: sad
+    text: Eleven o'clock again. Half of my day is gone.
+    act: hands_on_head
+- place: living room
+  characters:
+  - kevin
+  - grace
+  subtitle: EARLY
+  lines:
+  - who: grace
+    mood: calm
+    text: Sleep before midnight. Wake up at six. Try it for one week.
+    act: point
+  - who: kevin
+    mood: surprised
+    text: Only one week?
+- place: living room
+  characters:
+  - kevin
+  subtitle: WINNER
+  lines:
+  - who: kevin
+    mood: happy
+    text: One week later... I finished all my work before noon!
+    act: jump

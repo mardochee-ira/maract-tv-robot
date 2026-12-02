@@ -1,0 +1,46 @@
+id: ep005
+series: Life Lessons
+title: The Side Hustle
+lesson: Small daily steps beat big dreams with no action.
+caption: HE HAS 100 IDEAS, ZERO ACTION
+scenes:
+- place: living room
+  characters:
+  - kevin
+  - daniel
+  subtitle: IDEAS
+  lines:
+  - who: kevin
+    mood: happy
+    text: I have a hundred business ideas, Mr. Daniel!
+    act: open_arms
+  - who: daniel
+    mood: calm
+    text: And how many did you start?
+- place: living room
+  characters:
+  - kevin
+  subtitle: ZERO
+  lines:
+  - who: kevin
+    mood: sad
+    text: Zero. I'm always waiting for the perfect moment.
+    act: hands_on_head
+- place: living room
+  characters:
+  - daniel
+  subtitle: START
+  lines:
+  - who: daniel
+    mood: serious
+    text: Pick one idea. Work on it one hour every day.
+    act: point
+- place: living room
+  characters:
+  - kevin
+  subtitle: DAY 1
+  lines:
+  - who: kevin
+    mood: happy
+    text: Today I sold my first ten bracelets!
+    act: jump

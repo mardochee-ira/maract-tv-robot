@@ -1,0 +1,36 @@
+id: ep009
+series: Life Lessons
+title: Fake Friends
+lesson: Real friends support you when you have nothing.
+caption: WHERE DID HIS FRIENDS GO?
+scenes:
+- place: living room
+  characters:
+  - kevin
+  subtitle: ALONE
+  lines:
+  - who: kevin
+    mood: sad
+    text: When I had money, I had many friends. Now nobody calls.
+- place: living room
+  characters:
+  - kevin
+  - daniel
+  subtitle: REAL
+  lines:
+  - who: daniel
+    mood: calm
+    text: Money shows you who your real friends are.
+  - who: kevin
+    mood: surprised
+    text: So losing money taught me something?
+    act: hands_up
+- place: living room
+  characters:
+  - daniel
+  subtitle: VALUE
+  lines:
+  - who: daniel
+    mood: happy
+    text: Keep the few who stayed. They are worth more than gold.
+    act: open_arms

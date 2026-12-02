@@ -1,0 +1,46 @@
+id: ep004
+series: Life Lessons
+title: The Phone on Credit
+lesson: Never buy what you can't afford just to look rich.
+caption: HE BOUGHT A PHONE ON CREDIT
+scenes:
+- place: living room
+  characters:
+  - kevin
+  subtitle: WOW
+  lines:
+  - who: kevin
+    mood: happy
+    text: Look! The newest phone. Only small payments every month!
+    act: jump
+- place: living room
+  characters:
+  - kevin
+  - grace
+  subtitle: WAIT
+  lines:
+  - who: grace
+    mood: serious
+    text: How much will you pay in total, Kevin?
+    act: point
+  - who: kevin
+    mood: surprised
+    text: Double the price? I never checked!
+    act: hands_up
+- place: living room
+  characters:
+  - grace
+  subtitle: RULE
+  lines:
+  - who: grace
+    mood: calm
+    text: If you can't buy it twice in cash, you can't afford it.
+- place: living room
+  characters:
+  - kevin
+  subtitle: SMART
+  lines:
+  - who: kevin
+    mood: happy
+    text: I'll save first. My old phone still works fine.
+    act: open_arms

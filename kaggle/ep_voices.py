@@ -9,7 +9,10 @@ sh("pip -q install kokoro-onnx soundfile pyyaml 2>&1 | tail -2")
 M = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
 for f in ["kokoro-v1.0.onnx", "voices-v1.0.bin"]:
     if not os.path.exists(f): sh(f"wget -q {M}/{f} -O {f}")
-sh(f"wget -q {RAW}/stories/{EP}.yaml -O story.yaml; wget -q {RAW}/config/characters.yaml -O chars.yaml")
+if os.path.exists(f"stories/{EP}.yaml"):
+    import shutil; shutil.copy(f"stories/{EP}.yaml", "story.yaml"); shutil.copy("config/characters.yaml", "chars.yaml")
+else:
+    sh(f"wget -q {RAW}/stories/{EP}.yaml -O story.yaml; wget -q {RAW}/config/characters.yaml -O chars.yaml")
 import yaml, soundfile as sf
 from kokoro_onnx import Kokoro
 story, chars = yaml.safe_load(open("story.yaml")), yaml.safe_load(open("chars.yaml"))
