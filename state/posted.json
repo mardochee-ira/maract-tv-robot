@@ -130,6 +130,17 @@
     "facebook": "SKIPPED: Meta keys not set yet"
    },
    "ok": false
+  },
+  {
+   "date": "2026-12-07",
+   "time": "17:33",
+   "story": "ep001",
+   "results": {
+    "youtube": "SKIPPED: YouTube keys not set yet",
+    "instagram": "SKIPPED: Meta keys not set yet",
+    "facebook": "SKIPPED: Meta keys not set yet"
+   },
+   "ok": false
   }
  ]
 }
